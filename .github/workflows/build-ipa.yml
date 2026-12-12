@@ -5,7 +5,7 @@ on:
     branches: [ main ]
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Expand project source
@@ -19,8 +19,7 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Build archive
-        run: |
-          xcodebuild archive             -project PCKeyboardRemote.xcodeproj             -scheme PCKeyboardRemote             -sdk iphoneos             -configuration Release             -archivePath "$PWD/build/PCKeyboardRemote.xcarchive"             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+        run: xcodebuild archive -project PCKeyboardRemote.xcodeproj -scheme PCKeyboardRemote -sdk iphoneos -configuration Release -archivePath "$PWD/build/PCKeyboardRemote.xcarchive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
       - name: Package IPA
         run: |
           mkdir -p build/Payload
